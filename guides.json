@@ -64,7 +64,7 @@
    "title": "대칭 구도",
    "subtitle": "좌우를 거울처럼",
    "group": "구도 기본",
-   "pro": false,
+   "pro": true,
    "mode": "arch",
    "anchor": "center",
    "target": {
@@ -145,7 +145,7 @@
    "title": "땅·바다 넓게",
    "subtitle": "수평선은 위 3분의 1에",
    "group": "구도 기본",
-   "pro": false,
+   "pro": true,
    "mode": "land",
    "anchor": "horizon",
    "target": {
@@ -298,7 +298,7 @@
    "title": "프레임 속 프레임",
    "subtitle": "문·창·나뭇가지를 테두리로",
    "group": "구도 기본",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -493,7 +493,7 @@
    "title": "꽉 채우기",
    "subtitle": "배경을 덜어 내고 가까이",
    "group": "구도 기본",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -543,7 +543,7 @@
    "title": "로우앵글",
    "subtitle": "낮게, 올려다보며",
    "group": "구도 기본",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -667,7 +667,7 @@
    "title": "얼박샷",
    "subtitle": "얼굴만 크게, 과감하게",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -697,7 +697,7 @@
    "title": "앉은 사진",
    "subtitle": "사선에서, 다리는 펴서",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "body",
    "target": {
@@ -781,7 +781,7 @@
    "title": "꽃 배경 로우앵글",
    "subtitle": "꽃 높이까지 내려서",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "body",
    "target": {
@@ -811,7 +811,7 @@
    "title": "인물은 세로로",
    "subtitle": "세로가 기본",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -838,7 +838,7 @@
    "title": "무릎 위 샷",
    "subtitle": "허벅지에서 끊기",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -868,7 +868,7 @@
    "title": "어깨 위 샷",
    "subtitle": "얼굴이 주인공",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -895,7 +895,7 @@
    "title": "디테일 컷",
    "subtitle": "의상·가방·손톱",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -979,7 +979,7 @@
    "title": "옆모습 시선 여백",
    "subtitle": "보는 쪽을 비워 두기",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -1166,7 +1166,7 @@
    "title": "얼짱 각도 셀카",
    "subtitle": "위에서 45도",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "selfie",
    "anchor": "eyes",
    "target": {
@@ -1214,7 +1214,7 @@
    "title": "소품 셀카",
    "subtitle": "컵·꽃을 들고",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "selfie",
    "anchor": "eyes",
    "target": {
@@ -1342,7 +1342,7 @@
    "title": "배경 꽉 채우기",
    "subtitle": "인물 뒤를 꽃·풍경으로",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -1394,7 +1394,7 @@
    "title": "가족 자연스러운 순간",
    "subtitle": "정자세 말고 순간",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "group",
    "anchor": "body",
    "target": {
@@ -1417,7 +1417,7 @@
    "title": "창가 인물",
    "subtitle": "창빛 받는 옆모습",
    "group": "인물",
-   "pro": false,
+   "pro": true,
    "mode": "single",
    "anchor": "eyes",
    "target": {
@@ -1606,7 +1606,7 @@
    "title": "커플 손 디테일",
    "subtitle": "잡은 손만 가까이",
    "group": "커플·여럿",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -1686,7 +1686,7 @@
    "title": "카페 공간샷",
    "subtitle": "수직·수평·가운데",
    "group": "카페·음식",
-   "pro": false,
+   "pro": true,
    "mode": "arch",
    "anchor": "center",
    "target": {
@@ -1768,7 +1768,7 @@
    "title": "카페 입구 프레임",
    "subtitle": "입구로 시선 모으기",
    "group": "카페·음식",
-   "pro": false,
+   "pro": true,
    "mode": "arch",
    "anchor": "center",
    "target": {
@@ -1847,7 +1847,7 @@
    "title": "디저트 모서리 배치",
    "subtitle": "1/3 교차점 + 빛 방향",
    "group": "카페·음식",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -1955,7 +1955,7 @@
    "title": "피자·덮밥 위에서",
    "subtitle": "넓은 음식은 위에서",
    "group": "카페·음식",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2033,7 +2033,7 @@
    "title": "사선 플레이팅",
    "subtitle": "비스듬히 찍기",
    "group": "카페·음식",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2198,7 +2198,7 @@
    "title": "노을 구름",
    "subtitle": "해보다 물든 구름",
    "group": "풍경·도시",
-   "pro": false,
+   "pro": true,
    "mode": "land",
    "anchor": "horizon",
    "target": {
@@ -2406,7 +2406,7 @@
    "title": "길 리딩라인",
    "subtitle": "길이 안쪽으로",
    "group": "풍경·도시",
-   "pro": false,
+   "pro": true,
    "mode": "arch",
    "anchor": "center",
    "target": {
@@ -2433,7 +2433,7 @@
    "title": "다리·건물 수평",
    "subtitle": "가로선부터 맞추기",
    "group": "풍경·도시",
-   "pro": false,
+   "pro": true,
    "mode": "land",
    "anchor": "horizon",
    "target": {
@@ -2458,7 +2458,7 @@
    "title": "건물 정면",
    "subtitle": "반듯하게 대칭",
    "group": "풍경·도시",
-   "pro": false,
+   "pro": true,
    "mode": "arch",
    "anchor": "center",
    "target": {
@@ -2540,7 +2540,7 @@
    "title": "꽃밭",
    "subtitle": "꽃 사이로",
    "group": "풍경·도시",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2642,7 +2642,7 @@
    "title": "간식으로 시선",
    "subtitle": "카메라 위에 간식",
    "group": "반려동물·사물",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2716,7 +2716,7 @@
    "title": "꽃 가까이",
    "subtitle": "꽃 눈높이에서",
    "group": "반려동물·사물",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2743,7 +2743,7 @@
    "title": "소품 정물",
    "subtitle": "1/3 교차점에 하나",
    "group": "반려동물·사물",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {
@@ -2794,7 +2794,7 @@
    "title": "책상 위 항공샷",
    "subtitle": "노트·책·컵",
    "group": "반려동물·사물",
-   "pro": false,
+   "pro": true,
    "mode": "pick",
    "anchor": "center",
    "target": {

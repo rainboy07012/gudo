@@ -179,6 +179,17 @@ svg{display:block}
 .switch::after{content:"";position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:#9ba0a6;transition:transform 200ms var(--ease-out),background-color 200ms ease,width 200ms var(--ease-out),height 200ms var(--ease-out),top 200ms var(--ease-out)}
 [aria-checked=true] .switch{background:var(--action)}
 [aria-checked=true] .switch::after{transform:translateX(20px);background:#fff;width:24px;height:24px;top:4px;left:4px}
+.pw{padding:4px 24px 8px;display:flex;flex-direction:column;gap:14px}
+.pw-mark{font-size:13px;font-weight:700;color:var(--pro);letter-spacing:0}
+.sheet .pw-title{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.25;padding:0;margin-top:-8px}
+.pw-sub{font-size:15px;color:var(--ink-2);margin-top:-4px}
+.pw-list{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:14px}
+.pw-list li{position:relative;padding-left:30px}
+.pw-list li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--action-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14.2 7.4' fill='none' stroke='%236aa8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.pw-list b{display:block;font-size:16px;font-weight:600}
+.pw-list span{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.pill:disabled{opacity:.55}
+.pw-foot{font-size:13px;color:var(--ink-3);text-align:center}
 .note{margin:8px 24px 0;padding:14px 16px;border-radius:14px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
 .note b{color:var(--pro);font-weight:600}
 .meta{padding:14px 24px 0;font-size:12px;color:var(--ink-3)}
@@ -297,6 +308,24 @@ svg{display:block}
   <div class="gd-body" id="gdBody"></div>
 </dialog>
 
+<dialog class="sheet" id="paywall" aria-label="프레임핏 PRO">
+  <div class="handle"></div>
+  <div class="pw">
+    <p class="pw-mark">PRO</p>
+    <h2 class="pw-title">한 번 결제로 모든 구도를</h2>
+    <p class="pw-sub" id="pwReason">커플 여행, 노을, 야경처럼 꼭 남기고 싶은 순간에 맞는 구도까지 전부 열려요.</p>
+    <ul class="pw-list">
+      <li><b>도감 106개 전부</b><span>무료 20개 + 커플·야경·노을·건축 등 86개, 앞으로 추가될 구도까지</span></li>
+      <li><b>여럿·건축 모드</b><span>단체 사진 삼각 배치, 건물이 좁아지지 않게 기울기 안내</span></li>
+      <li><b>줌·밝기 자동 제안</b><span>구도에 맞는 배율과 밝기를 한 번에 적용</span></li>
+      <li><b>탭해서 대상 고르기</b><span>사람·건물·물건 어디든 눌러서 기준으로</span></li>
+      <li><b>원본 해상도 저장</b><span>무료는 긴 변 2048픽셀까지</span></li>
+    </ul>
+    <button class="pill primary lg block" id="pwBuy" disabled>평생 이용권 4,900원 · 정식 출시 후 열려요</button>
+    <p class="pw-foot" id="pwFoot">지금은 베타 기간이라 모든 기능을 무료로 쓰실 수 있어요.</p>
+  </div>
+</dialog>
+
 <dialog class="sheet" id="settings" aria-label="설정">
   <div class="handle"></div>
   <h2>설정</h2>
@@ -315,7 +344,10 @@ svg{display:block}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/></svg>
     <span class="row-text"><b>개인정보처리방침</b><span>사진은 휴대폰 밖으로 나가지 않아요</span></span>
   </a>
-  <p class="note"><b>PRO</b> 여럿·건축 모드는 베타 기간 동안 무료로 열려 있어요.</p>
+  <button class="row" id="rowPro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4 6.7 19.1l1-5.8-4.2-4.1 5.9-.9z"/></svg>
+    <span class="row-text"><b>프레임핏 PRO</b><span>베타 기간에는 모든 기능이 무료로 열려 있어요</span></span>
+  </button>
   <p class="meta" id="ver">프레임핏 1.0.0</p>
 </dialog>
 
@@ -345,6 +377,9 @@ const NATIVE=!!window.Capacitor?.isNativePlatform?.();
 const P=window.Capacitor?.Plugins||{};
 const store={get(k,d){try{const v=localStorage.getItem('ff_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ff_'+k,JSON.stringify(v))}catch(e){}}};
 
+// 베타 기간에는 PRO 전부 열림. 결제 연동 후 BETA=false로 바꾸고 구매 여부를 ff_pro에 기록
+const BETA=true;
+const isPro=()=>BETA||store.get('pro',false);
 const S={src:null,mode:'single',img:null,zoom:1,hwZoom:false,pan:{x:0,y:0},center:false,dets:[],sm:null,prevBox:null,target:null,ok:false,
   recZoom:null,zoomDone:false,ev:null,evDone:false,evApplied:0,evFactor:1,
   det:null,loading:true,pending:false,lastDet:0,lastTs:0,lastEv:0,lastScan:0,track:null,anim:null,facing:'environment',
@@ -484,14 +519,14 @@ function guideChecks(sub,t){
 function evCheck(sub,now){
   if(!(S.ok&&!S.evDone&&S.ev==null&&now-S.lastEv>400))return;
   S.lastEv=now;
-  if(S.guide&&typeof S.guide.ev==='number'){S.ev=S.guide.ev;return}
+  if(S.guide&&typeof S.guide.ev==='number'&&isPro()){S.ev=S.guide.ev;return}
   measureEv(sub);
 }
 function pickTarget(sub){
   if(S.guide&&!S.pin){
     const g=S.guide;
     S.target={x:resolvePos(g.target.x,sub.ax/W),y:resolvePos(g.target.y,sub.ay/H)};
-    if(g.zoom>1&&S.zoom<g.zoom&&!(selfie()))S.recZoom=g.zoom;else S.zoomDone=true;
+    if(isPro()&&g.zoom>1&&S.zoom<g.zoom&&!(selfie()))S.recZoom=g.zoom;else S.zoomDone=true;
     return;
   }
   if(selfie()&&!S.pin){
@@ -505,7 +540,7 @@ function pickTarget(sub){
   if(!S.zoomDone){
     const ratio=(sub.y1-sub.y0)/H,want=sub.group?.6:.5;
     const rec=clamp(Math.round(S.zoom*want/Math.max(ratio,.05)*2)/2,1,3);
-    if(rec>=S.zoom+.5)S.recZoom=rec;else S.zoomDone=true;
+    if(isPro()&&rec>=S.zoom+.5)S.recZoom=rec;else S.zoomDone=true;
   }
 }
 
@@ -558,7 +593,7 @@ function measureEv(sub){
   }
   const mean=.7*(m?sb/m:all/n)+.3*(all/n);
   const ev=Math.round(clamp(Math.log2(.18/Math.max(mean,.002)),-2,2)*10)/10;
-  if(Math.abs(ev)<.3){S.evDone=true;S.evApplied=0}else S.ev=ev;
+  if(Math.abs(ev)<.3||!isPro()){S.evDone=true;S.evApplied=0}else S.ev=ev;
 }
 
 /* ---------- 인식 ---------- */
@@ -614,6 +649,7 @@ function updateTrack(now){
   }else if(now-p.seen>1200){S.pin=null;snack('선택한 대상을 놓쳤어요. 다시 탭해 주세요')}
 }
 function selectAt(px,py,now){
+  if(!isPro()){paywall('탭해서 대상 고르기');return}
   const v=view();if(!v)return;
   S.tapFx={x:px,y:py,t:now};
   const hits=S.dets.map(d=>[d,boxToStage(d,v)]).filter(([,b])=>px>=b[0]&&px<=b[2]&&py>=b[1]&&py<=b[3])
@@ -973,6 +1009,7 @@ $('#vfPractice').addEventListener('click',pickPhoto);
 /* ---------- 모드 ---------- */
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>{
   if(S.mode===b.dataset.m)return;
+  if(b.querySelector('.pro')&&!isPro()){paywall(`${b.firstChild.textContent} 모드`);return}
   document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
   S.mode=b.dataset.m;setGuide(null,true);reset();enableSensors();
 });
@@ -1019,7 +1056,7 @@ async function capture(){
   const v=view();if(!v)return;
   $('#flash').classList.remove('on');void $('#flash').offsetWidth;$('#flash').classList.add('on');haptic('light');
   const {src,reg}=await grabSource(v);
-  const scale=Math.min(1,4096/Math.max(reg.w,reg.h));
+  const scale=Math.min(1,(isPro()?8192:2048)/Math.max(reg.w,reg.h));
   const c=document.createElement('canvas');c.width=Math.round(reg.w*scale);c.height=Math.round(reg.h*scale);
   const x=c.getContext('2d');
   const useFilter=S.evFactor!==1&&'filter' in x;
@@ -1098,6 +1135,18 @@ $('#bGrid').addEventListener('click',()=>{S.grid=!S.grid;store.set('grid',S.grid
 $('#swHaptic').addEventListener('click',()=>{S.haptic=!S.haptic;store.set('haptic',S.haptic);syncSwitches();if(S.haptic)haptic()});
 $('#rowPractice').addEventListener('click',()=>{sheet.close();pickPhoto()});
 
+/* ---------- PRO ---------- */
+const pw=$('#paywall');
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+function paywall(reason){
+  $('#pwReason').textContent=reason?`${josa(reason,'은','는')} PRO 기능이에요. 한 번 결제로 모든 구도와 기능이 열려요.`:'커플 여행, 노을, 야경처럼 꼭 남기고 싶은 순간에 맞는 구도까지 전부 열려요.';
+  $('#pwFoot').textContent=BETA?'지금은 베타 기간이라 모든 기능을 무료로 쓰실 수 있어요.':'결제는 Google Play로 안전하게 처리돼요.';
+  if(gsheet.open)gsheet.close();if(sheet.open)sheet.close();
+  pw.showModal();
+}
+pw.addEventListener('click',e=>{if(e.target===pw)pw.close()});
+$('#rowPro').addEventListener('click',()=>paywall());
+
 /* ---------- 구도 도감 ---------- */
 let GUIDES=null,gdCat='전체',gdQuery='',gdDetail=null;
 const gsheet=$('#guides');
@@ -1171,7 +1220,7 @@ function renderGuides(){
     body.scrollTop=0;return;
   }
   const list=guideList();
-  body.innerHTML=`<p class="gd-count">${list.length}개 구도</p>`+(list.length?`<div class="gd-grid">${list.map(g=>`<button class="gd-card" data-id="${esc(g.id)}" aria-current="${!!(S.guide&&S.guide.id===g.id)}">${artSVG(g)}<b>${esc(g.title)}${g.pro?'<span class="pro">PRO</span>':''}</b><span>${esc(g.subtitle)}</span></button>`).join('')}</div>`:`<p class="gd-empty">"${esc(gdQuery)}"에 맞는 구도가 없어요. 다른 말로 찾아보세요.</p>`);
+  body.innerHTML=`<p class="gd-count">${list.length}개 구도</p>`+(list.length?`<div class="gd-grid">${list.map(g=>`<button class="gd-card" data-id="${esc(g.id)}" aria-current="${!!(S.guide&&S.guide.id===g.id)}">${artSVG(g)}<b>${esc(g.title)}${g.pro?`<span class="pro">${isPro()?'PRO':'PRO 잠김'}</span>`:''}</b><span>${esc(g.subtitle)}</span></button>`).join('')}</div>`:`<p class="gd-empty">"${esc(gdQuery)}"에 맞는 구도가 없어요. 다른 말로 찾아보세요.</p>`);
 }
 async function openGuides(detail){
   await loadGuides();gdDetail=detail||null;renderCats();renderGuides();gsheet.showModal();
@@ -1182,7 +1231,7 @@ gsheet.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]');if(c){gdCat=c.dataset.c;renderCats();renderGuides();$('#gdBody').scrollTop=0;return}
   const card=e.target.closest('.gd-card');if(card){gdDetail=GUIDES.guides.find(g=>g.id===card.dataset.id);renderGuides();return}
   if(e.target.closest('#gdBack')){gdDetail=null;renderGuides();return}
-  if(e.target.closest('#gdUse')){const g=gdDetail;gsheet.close();setGuide(g);snack(`${g.title} 구도로 맞출게요`);return}
+  if(e.target.closest('#gdUse')){const g=gdDetail;if(g.pro&&!isPro()){paywall(g.title);return}gsheet.close();setGuide(g);snack(`${g.title} 구도로 맞출게요`);return}
   if(e.target.closest('#gdOff')){gsheet.close();setGuide(null);return}
 });
 $('#gdSearch').addEventListener('input',e=>{gdQuery=e.target.value;if(gdQuery.trim()&&gdCat!=='전체'){gdCat='전체';renderCats()}renderGuides()});
@@ -1212,6 +1261,7 @@ if(NATIVE){
   try{P.StatusBar?.setStyle({style:'DARK'});P.StatusBar?.setBackgroundColor?.({color:'#000000'})}catch(e){}
   P.App?.addListener('backButton',()=>{
     if(!$('#review').hidden)closeReview();
+    else if(pw.open)pw.close();
     else if(gsheet.open){if(gdDetail){gdDetail=null;renderGuides()}else gsheet.close()}
     else if(sheet.open)sheet.close();
     else if(S.src==='photo')startCam();
