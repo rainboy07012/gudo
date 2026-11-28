@@ -39,7 +39,51 @@ svg{display:block}
 .app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-top:var(--st);padding-bottom:var(--sb)}
 
 /* 상단 줄 */
-.top{height:56px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 8px}
+.top{height:56px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:0 8px}
+.top-left{display:flex}
+#bGuide{position:relative}
+#bGuide.on{color:var(--action-text)}
+.chip.guide{max-width:46vw;gap:6px;padding-right:6px;background:var(--action-soft);color:var(--action-text)}
+.chip.guide span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.guide i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal}
+.chip.guide i svg{width:12px;height:12px}
+/* 도감 */
+.sheet.tall{height:92dvh;max-height:92dvh;display:flex;flex-direction:column;padding-bottom:0}
+.sheet.tall[open]{display:flex}
+.gd-head{padding:0 16px 8px;flex:none}
+.gd-head h2{padding:4px 8px 10px}
+.gd-search{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;padding:0 14px;outline:none}
+.gd-search:focus{border-color:var(--action)}
+.gd-search::placeholder{color:var(--ink-3)}
+.gd-cats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.gd-cats::-webkit-scrollbar{display:none}
+.gd-cats button{flex:none;height:36px;padding:0 14px;border-radius:18px;font-size:14px;color:var(--ink-2);background:var(--surface-2);transition:background-color 200ms ease,color 200ms ease}
+.gd-cats button[aria-pressed=true]{background:var(--ink);color:#000;font-weight:600}
+.gd-body{flex:1;overflow-y:auto;padding:8px 16px calc(var(--sb) + 24px);overscroll-behavior:contain}
+.gd-count{font-size:13px;color:var(--ink-3);padding:4px 2px 10px}
+.gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:520px){.gd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gd-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:0;border-radius:10px;transition:transform 140ms var(--ease-out)}
+.gd-card:active{transform:scale(.97)}
+.gd-card svg{width:100%;height:auto;border-radius:10px;background:#0b0b0c}
+.gd-card[aria-current=true] svg{outline:2px solid var(--action);outline-offset:2px}
+.gd-card b{display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;line-height:1.3}
+.gd-card b .pro{transform:none}
+.gd-card span{font-size:13px;color:var(--ink-3);line-height:1.35;margin-top:-4px}
+.gd-empty{padding:40px 8px;text-align:center;color:var(--ink-3);font-size:14px}
+.gd-detail{display:flex;flex-direction:column;gap:16px}
+.gd-back{align-self:flex-start;height:40px;display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);font-size:15px;margin-left:-6px;padding:0 6px}
+.gd-back svg{width:20px;height:20px}
+.gd-detail svg.art{width:min(56vw,240px);height:auto;border-radius:12px;align-self:center;background:#0b0b0c}
+.gd-detail h3{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.25;display:flex;align-items:baseline;gap:8px}
+.gd-detail h3 .pro{transform:none;font-size:12px}
+.gd-detail .sub{color:var(--ink-2);font-size:15px;margin-top:-10px}
+.gd-specs{display:flex;flex-wrap:wrap;gap:6px}
+.gd-specs span{height:30px;padding:0 12px;border-radius:15px;background:var(--surface-2);font-size:13px;display:inline-flex;align-items:center;color:var(--ink-2)}
+.gd-tips{list-style:none;padding:0;display:grid;gap:10px}
+.gd-tips li{position:relative;padding-left:18px;font-size:15px;line-height:1.5;color:var(--ink)}
+.gd-tips li::before{content:"";position:absolute;left:4px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.gd-actions{position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(transparent,var(--surface) 30%)}
 .top-mid{display:flex;justify-content:center;gap:6px}
 .icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:transform 140ms var(--ease-out),background-color 200ms ease}
 .icon-btn:active{transform:scale(.94)}
@@ -158,10 +202,16 @@ svg{display:block}
 <body>
 <div class="app">
   <header class="top">
-    <button class="icon-btn" id="bSettings" aria-label="설정">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-    </button>
+    <div class="top-left">
+      <button class="icon-btn" id="bSettings" aria-label="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+      <button class="icon-btn" id="bGuide" aria-label="구도 도감">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M9.3 3.5v17M4 9.2h16"/><circle cx="14.6" cy="14.8" r="2.2"/></svg>
+      </button>
+    </div>
     <div class="top-mid">
+      <button class="chip btn guide" id="chipGuide" hidden><span></span><i aria-label="도감 구도 해제"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l6 6M9 3L3 9"/></svg></i></button>
       <span class="chip" id="chipZoom" hidden></span>
       <span class="chip" id="chipEv" hidden></span>
       <button class="chip btn" id="bUnpin" hidden>선택 해제</button>
@@ -236,6 +286,16 @@ svg{display:block}
     <button class="pill lg block" id="obPractice">갖고 있는 사진으로 먼저 해보기</button>
   </div>
 </div>
+
+<dialog class="sheet tall" id="guides" aria-label="구도 도감">
+  <div class="handle"></div>
+  <div class="gd-head" id="gdHead">
+    <h2>구도 도감</h2>
+    <input class="gd-search" id="gdSearch" type="search" placeholder="여친샷, 노을, 디저트처럼 찾아보세요" autocomplete="off">
+    <div class="gd-cats" id="gdCats"></div>
+  </div>
+  <div class="gd-body" id="gdBody"></div>
+</dialog>
 
 <dialog class="sheet" id="settings" aria-label="설정">
   <div class="handle"></div>
@@ -388,7 +448,52 @@ function stabilize(sub,now,tau=.08){
   }
   p.people=sub.people;p.person=sub.person;p.group=sub.group;S.sm.seen=now;return p;
 }
+function resolvePos(spec,cur){
+  if(typeof spec==='number')return spec;
+  if(spec==='center')return .5;
+  if(spec==='golden')return cur<.5?.382:.618;
+  if(spec==='nearest-third-or-center'){const xs=[1/3,.5,2/3];return xs.reduce((a,b)=>Math.abs(b-cur)<Math.abs(a-cur)?b:a)}
+  return cur<.5?1/3:2/3;
+}
+function guideAnchor(sub){
+  const g=S.guide;if(!g||S.pin)return sub;
+  const cx=(sub.x0+sub.x1)/2,h=sub.y1-sub.y0;let ax=cx,ay=sub.ay;
+  if(g.anchor==='feet')ay=sub.y1;
+  else if(g.anchor==='body'||g.anchor==='center')ay=(sub.y0+sub.y1)/2;
+  else if(g.anchor==='eyes'&&!selfie())ay=sub.person?sub.y0+h*(h/H>.6?.1:.2):sub.y0+h*.3;
+  if(g.anchor==='eyes'&&selfie()){ax=sub.ax}
+  return {...sub,ax,ay};
+}
+function guideChecks(sub,t){
+  // 크기·기울기·수평을 따져 맞으면 null, 아니면 안내 문구
+  const g=S.guide;if(!g)return null;
+  const hy=S.okG?2.5:0;
+  if(g.pitch&&t){
+    const p=t.pitch;
+    if(p<g.pitch.min-hy)return `휴대폰을 조금 더 ${g.pitch.max<-20?'세워':'위로 들어'}주세요 (지금 ${Math.round(p)}°, 목표 ${g.pitch.min}~${g.pitch.max}°)`;
+    if(p>g.pitch.max+hy)return `휴대폰을 조금 더 숙여주세요 (지금 ${Math.round(p)}°, 목표 ${g.pitch.min}~${g.pitch.max}°)`;
+  }
+  if(g.level&&t&&Math.abs(t.roll)>(S.okG?2.2:1.5))return `${Math.abs(t.roll).toFixed(1)}° 기울었어요. 수평을 맞춰주세요`;
+  if(g.size&&sub&&!S.pin){
+    const r=(sub.y1-sub.y0)/H,tol=g.size.tol+(S.okG?.04:0);
+    if(r<g.size.h-tol)return '한 걸음 다가가세요';
+    if(r>g.size.h+tol)return '한 걸음 물러나세요';
+  }
+  return null;
+}
+function evCheck(sub,now){
+  if(!(S.ok&&!S.evDone&&S.ev==null&&now-S.lastEv>400))return;
+  S.lastEv=now;
+  if(S.guide&&typeof S.guide.ev==='number'){S.ev=S.guide.ev;return}
+  measureEv(sub);
+}
 function pickTarget(sub){
+  if(S.guide&&!S.pin){
+    const g=S.guide;
+    S.target={x:resolvePos(g.target.x,sub.ax/W),y:resolvePos(g.target.y,sub.ay/H)};
+    if(g.zoom>1&&S.zoom<g.zoom&&!(selfie()))S.recZoom=g.zoom;else S.zoomDone=true;
+    return;
+  }
   if(selfie()&&!S.pin){
     // 셀카: 눈높이는 위쪽 1/3선, 가로는 가장 가까운 1/3·가운데
     const xs=[1/3,.5,2/3],cx=sub.ax/W;
@@ -579,7 +684,7 @@ function onMotion(e){
   onRotation(e);
   const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
   let x=g.x,y=g.y,z=g.z;if(isIOS){x=-x;y=-y;z=-z}
-  const roll=Math.atan2(x,y)*180/Math.PI,pitch=Math.atan2(z,Math.hypot(x,y))*180/Math.PI,p=S.tilt,t=performance.now();
+  const roll=Math.atan2(x,y)*180/Math.PI,pitch=-Math.atan2(z,Math.hypot(x,y))*180/Math.PI,p=S.tilt,t=performance.now();
   S.tilt=p?{roll:p.roll+(roll-p.roll)*.2,pitch:p.pitch+(pitch-p.pitch)*.2,t}:{roll,pitch,t};
 }
 async function enableSensors(){
@@ -626,15 +731,18 @@ function sceneState(now){
   if(!S.lastScan||now-S.lastScan>140){S.lastScan=now;scan(now)}
   const land=S.mode==='land',t=tiltNow(now),cam=S.src==='cam';
   let sub=null;
-  if(land&&S.hz){if(!S.target)S.target={x:.5,y:S.hz.y<.5?1/3:2/3};sub={x0:0,y0:0,x1:W,y1:H,ax:W/2,ay:S.hz.y*H}}
+  if(land&&S.hz){if(!S.target)S.target={x:.5,y:S.guide&&!S.pin?resolvePos(S.guide.target.y,S.hz.y):(S.hz.y<.5?1/3:2/3)};sub={x0:0,y0:0,x1:W,y1:H,ax:W/2,ay:S.hz.y*H}}
   if(!land&&S.bc!=null){S.target={x:.5,y:.5};sub={x0:0,y0:0,x1:W,y1:H,ax:S.bc*W,ay:H/2}}
   if(sub){
     const tilt=cam?(t?t.roll:(land?S.hz.ang:0)):0;
-    const lvlOk=Math.abs(tilt)<(S.ok?2.2:1.5)&&(land||!t||Math.abs(t.pitch)<(S.ok?4.5:3));
+    const g=S.guide;
+    const pitchOk=g&&g.pitch?true:(land||!t||Math.abs(t.pitch)<(S.ok?4.5:3));
+    const lvlOk=Math.abs(tilt)<(S.ok?2.2:1.5)&&pitchOk;
     const dd=land?Math.abs(sub.ay/H-S.target.y):Math.abs(sub.ax/W-.5);
-    setOk(lvlOk&&dd<(S.ok?.045:.028));
+    S.guideMsg=lvlOk?guideChecks(null,t):null;S.okG=S.ok;
+    setOk(lvlOk&&!S.guideMsg&&dd<(S.ok?.045:.028));
     S.scene={tilt,pitch:t?t.pitch:null,lvlOk};
-    if(S.ok&&!S.evDone&&S.ev==null&&now-S.lastEv>400){S.lastEv=now;measureEv(sub)}
+    evCheck(sub,now);
   }else setOk(false);
   return {sub,t};
 }
@@ -677,13 +785,14 @@ function ui(sub){
   const scene=S.mode==='land'||S.mode==='arch';
   if(!sub){
     if(scene){t=S.mode==='land'?'수평선을 찾고 있어요':'건물을 찾고 있어요';s=S.mode==='land'?'하늘과 땅의 경계가 보이게 담거나, 기준으로 삼을 곳을 탭하세요':'건물 정면을 담거나, 맞추고 싶은 건물을 탭하세요'}
-    else{t=S.loading?'인식을 준비하고 있어요':selfie()?'얼굴을 찾고 있어요':'찍을 대상을 찾고 있어요';s=selfie()?'얼굴이 화면에 보이게 들어주세요':'찍고 싶은 대상을 탭해서 고를 수도 있어요'}
+    else{t=S.loading?'인식을 준비하고 있어요':selfie()?'얼굴을 찾고 있어요':'찍을 대상을 찾고 있어요';s=S.guide?S.guide.tips[0]:selfie()?'얼굴이 화면에 보이게 들어주세요':'찍고 싶은 대상을 탭하거나, 도감에서 상황을 골라보세요'}
   }
   else if(S.recZoom){t=`${S.recZoom}배로 당기면 더 좋아요`;s='대상이 화면에 비해 작아요';c=['zoom',`${S.recZoom}× 적용`]}
-  else if(!S.ok){t=S.pin?'고른 대상을 원 안에 넣어주세요':S.mode==='land'?'수평선을 흰 선에 맞춰주세요':S.mode==='arch'?'건물을 반듯하게 맞춰주세요':selfie()?'눈높이 점을 원 안에 넣어주세요':'점을 원 안에 넣어주세요';s=dirText(sub)}
+  else if(!S.ok&&S.guideMsg){t=S.guide.title;s=S.guideMsg}
+  else if(!S.ok){t=S.guide&&!S.pin?`${S.guide.title}: 점을 원 안에`:S.pin?'고른 대상을 원 안에 넣어주세요':S.mode==='land'?'수평선을 흰 선에 맞춰주세요':S.mode==='arch'?'건물을 반듯하게 맞춰주세요':selfie()?'눈높이 점을 원 안에 넣어주세요':'점을 원 안에 넣어주세요';s=dirText(sub)}
   else if(!S.evDone){go=true;t='구도가 맞았어요';
     if(S.ev==null)s='밝기를 확인하고 있어요';else{s=S.ev>0?'조금 어두워요. 밝기를 올릴까요?':'조금 밝아요. 밝기를 내릴까요?';c=['ev',`밝기 ${S.ev>0?'+':''}${S.ev}`]}}
-  else{go=true;t='지금 찍으세요';s=S.src==='photo'?'셔터를 누르면 이 구도로 잘라 저장해요':'초록색일 때 셔터를 누르세요'}
+  else{go=true;t='지금 찍으세요';s=S.guide?S.guide.tips[Math.floor(performance.now()/4000)%S.guide.tips.length]:S.src==='photo'?'셔터를 누르면 이 구도로 잘라 저장해요':'초록색일 때 셔터를 누르세요'}
   const zoomTxt=S.zoom>1?`${S.zoom.toFixed(1)}×`:'',evTxt=S.evApplied?`${S.evApplied>0?'+':''}${S.evApplied} EV`:'';
   const key=[t,s,go,c&&c[1],zoomTxt,evTxt,S.ok].join('|');
   $('#shutter').classList.toggle('go',S.ok);
@@ -733,13 +842,13 @@ function drawPeople(sub,now){
   targetMark(sub,now);
 }
 function drawLevel(t){
-  const cx=W/2,cy=Math.max(56,H*.12),L=Math.min(64,W*.17),ok=Math.abs(t.roll)<1.5&&(S.mode==='land'||Math.abs(t.pitch)<3),col=ok?C.go:C.ink;
+  const cx=W/2,cy=Math.max(56,H*.12),L=Math.min(64,W*.17),g=S.guide,pOk=g&&g.pitch?t.pitch>=g.pitch.min&&t.pitch<=g.pitch.max:(S.mode!=='arch'||Math.abs(t.pitch)<3),ok=Math.abs(t.roll)<1.5&&pOk,col=ok?C.go:C.ink;
   oc.save();oc.lineCap='round';oc.lineWidth=2;oc.strokeStyle='rgba(244,245,246,.5)';
   line(cx-L-16,cy,cx-L-6,cy);line(cx+L+6,cy,cx+L+16,cy);
   oc.translate(cx,cy);oc.rotate(t.roll*Math.PI/180);oc.lineWidth=2.5;oc.strokeStyle=col;line(-L,0,L,0);oc.restore();
   oc.font='600 13px "Pretendard Variable",system-ui,sans-serif';oc.textAlign='center';oc.fillStyle=col;
   oc.shadowColor='rgba(0,0,0,.5)';oc.shadowBlur=4;
-  oc.fillText(S.mode==='arch'?`${Math.abs(t.roll).toFixed(1)}°   ${t.pitch>0?'위':'아래'} ${Math.abs(t.pitch).toFixed(0)}°`:`${Math.abs(t.roll).toFixed(1)}°`,cx,cy+22);
+  oc.fillText(S.mode==='arch'||(g&&g.pitch)?`${Math.abs(t.roll).toFixed(1)}°   ${t.pitch>0?'위':'아래'} ${Math.abs(t.pitch).toFixed(0)}°`:`${Math.abs(t.roll).toFixed(1)}°`,cx,cy+22);
   oc.shadowBlur=0;
 }
 function drawScene(sub,t,now){
@@ -779,14 +888,17 @@ function frame(now){
   let predicted=false;
   if(S.src==='cam'&&sub&&!(S.pin&&S.pin.kind==='track')){const sh=predictShift(v);if(sh){sub=shiftSub(sub,sh[0],sh[1]);predicted=true}}
   if(S.src==='cam')sub=stabilize(sub,now,predicted?.035:.08);
+  if(sub)sub=guideAnchor(sub);
   if(sub&&!S.target)pickTarget(sub);
+  const tl=tiltNow(now);
   if(sub&&S.target){
     const d=Math.hypot((sub.ax-S.target.x*W)/W,(sub.ay-S.target.y*H)/H);
-    setOk(!S.recZoom&&(S.ok?d<.055:d<.035));
-    if(S.ok&&!S.evDone&&S.ev==null&&now-S.lastEv>400){S.lastEv=now;measureEv(sub)}
-  }else setOk(false);
+    S.guideMsg=guideChecks(sub,tl);S.okG=S.ok;
+    setOk(!S.recZoom&&!S.guideMsg&&(S.ok?d<.055:d<.035));
+    evCheck(sub,now);
+  }else{setOk(false);S.guideMsg=null}
   drawPeople(sub,now);
-  if(scene){const t=tiltNow(now);if(t)drawLevel(t)}
+  if((scene||(S.guide&&(S.guide.level||S.guide.pitch)))&&tl)drawLevel(tl)
   ui(sub);
 }
 requestAnimationFrame(frame);
@@ -862,7 +974,7 @@ $('#vfPractice').addEventListener('click',pickPhoto);
 for(const b of document.querySelectorAll('#modes button'))b.addEventListener('click',()=>{
   if(S.mode===b.dataset.m)return;
   document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  S.mode=b.dataset.m;reset();enableSensors();
+  S.mode=b.dataset.m;setGuide(null,true);reset();enableSensors();
 });
 
 /* ---------- 사진 연습: 끌기 / 탭 ---------- */
@@ -986,6 +1098,108 @@ $('#bGrid').addEventListener('click',()=>{S.grid=!S.grid;store.set('grid',S.grid
 $('#swHaptic').addEventListener('click',()=>{S.haptic=!S.haptic;store.set('haptic',S.haptic);syncSwitches();if(S.haptic)haptic()});
 $('#rowPractice').addEventListener('click',()=>{sheet.close();pickPhoto()});
 
+/* ---------- 구도 도감 ---------- */
+let GUIDES=null,gdCat='전체',gdQuery='',gdDetail=null;
+const gsheet=$('#guides');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadGuides(){
+  if(GUIDES)return GUIDES;
+  try{GUIDES=await (await fetch('guides.json')).json()}catch(e){GUIDES={groups:[],guides:[]}}
+  return GUIDES;
+}
+function artPos(spec,fallback){return resolvePos(spec===undefined?fallback:spec,.3)}
+function figure(cx,top,feet,col){
+  const hh=feet-top,r=Math.max(2.4,hh*.085),w=Math.max(4,hh*.2);
+  return `<circle cx="${cx}" cy="${top+r}" r="${r}" fill="${col}"/><rect x="${cx-w/2}" y="${top+r*2.3}" width="${w}" height="${Math.max(2,feet-top-r*2.3)}" rx="${w/2}" fill="${col}"/>`;
+}
+function artSVG(g,cls=''){
+  const W0=90,H0=120,tx=artPos(g.target.x,.5)*W0,ty=artPos(g.target.y,.5)*H0;
+  const ink='#f4f5f6',dim='rgba(244,245,246,.18)',go='#34d26b',fig='rgba(244,245,246,.82)';
+  let b=`<rect width="${W0}" height="${H0}" fill="#0b0b0c"/>`;
+  b+=`<path d="M30 0v120M60 0v120M0 40h90M0 80h90" stroke="${dim}" stroke-width=".7"/>`;
+  const sz=g.size?g.size.h:null;
+  if(g.mode==='land'){
+    b+=`<rect x="0" y="0" width="90" height="${ty}" fill="rgba(244,245,246,.07)"/><path d="M0 ${ty}h90" stroke="${ink}" stroke-width="1.6"/>`;
+    if(typeof g.ev==='number'&&g.ev<0)b+=`<circle cx="62" cy="${ty-14}" r="7" fill="rgba(255,190,120,.55)"/>`+figure(45,ty-26,ty,'#000');
+  }else if(g.mode==='selfie'){
+    b+=`<ellipse cx="${tx}" cy="${ty+4}" rx="17" ry="21" fill="${fig}"/><path d="M${tx-34} 120c4-22 18-30 34-30s30 8 34 30" fill="${fig}"/>`;
+  }else if(g.mode==='single'||g.mode==='group'){
+    const hh=(sz||.6)*H0;let feet,top;
+    if(g.anchor==='feet'){feet=ty;top=ty-hh}
+    else if(g.anchor==='eyes'){top=ty-hh*.06;feet=top+hh}
+    else{top=ty-hh/2;feet=ty+hh/2}
+    if(g.mode==='group'){const d=hh*.32;b+=figure(tx-d,top+hh*.12,feet,fig)+figure(tx+d,top+hh*.12,feet,fig)+figure(tx,top,feet-hh*.04,fig)}
+    else b+=figure(tx,top,feet,fig);
+  }else if(g.mode==='arch'){
+    b+=`<path d="M${tx-20} 104V46l20-14 20 14v58z" fill="none" stroke="${fig}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${tx} 22v90" stroke="${ink}" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  }else{
+    const r=sz?Math.max(8,sz*30):10;
+    b+=`<circle cx="${tx}" cy="${ty}" r="${r}" fill="none" stroke="${fig}" stroke-width="1.6"/><circle cx="${tx}" cy="${ty}" r="${r*.45}" fill="${fig}" opacity=".5"/>`;
+  }
+  b+=`<circle cx="${tx}" cy="${ty}" r="5.5" fill="none" stroke="${go}" stroke-width="1.8"/><circle cx="${tx}" cy="${ty}" r="2.2" fill="${go}"/>`;
+  const tag=[];if(g.zoom>1)tag.push(`${g.zoom}×`);if(g.pitch&&g.pitch.max<-70)tag.push('위에서');else if(g.pitch&&g.pitch.max<-20)tag.push(`${-g.pitch.max}~${-g.pitch.min}°`);
+  if(tag.length)b+=`<rect x="4" y="4" width="${tag.join(' ').length*5.4+8}" height="13" rx="6.5" fill="rgba(0,0,0,.6)"/><text x="8" y="13.4" font-size="8" font-weight="600" fill="${ink}" font-family="system-ui,sans-serif">${esc(tag.join(' '))}</text>`;
+  return `<svg class="${cls}" viewBox="0 0 ${W0} ${H0}" aria-hidden="true">${b}</svg>`;
+}
+function guideList(){
+  const q=gdQuery.trim();
+  return GUIDES.guides.filter(g=>(q||gdCat==='전체'||g.group===gdCat)&&(!q||[g.title,g.subtitle,g.group,...g.tips].join(' ').includes(q)));
+}
+function renderCats(){
+  const cats=['전체',...GUIDES.groups];
+  $('#gdCats').innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===gdCat}">${esc(c)}</button>`).join('');
+}
+function renderGuides(){
+  const body=$('#gdBody');$('#gdHead').hidden=!!gdDetail;
+  if(gdDetail){
+    const g=gdDetail,using=S.guide&&S.guide.id===g.id,specs=[];
+    if(g.zoom>1)specs.push(`줌 ${g.zoom}배`);
+    if(g.pitch)specs.push(g.pitch.max<-70?'바로 위에서 내려다보기':g.pitch.max<-20?`${-g.pitch.max}~${-g.pitch.min}도로 내려다보기`:g.pitch.min>2?'아래에서 올려다보기':'휴대폰 똑바로 세우기');
+    if(g.size)specs.push(`대상 크기: 화면 높이의 ${Math.round(g.size.h*100)}%`);
+    if(typeof g.ev==='number')specs.push(`밝기 ${g.ev>0?'+':''}${g.ev}`);
+    if(g.level)specs.push('수평 맞추기');
+    if(g.mode==='selfie')specs.push('전면 카메라');
+    body.innerHTML=`<div class="gd-detail">
+      <button class="gd-back" id="gdBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>목록</button>
+      ${artSVG(g,'art')}
+      <h3>${esc(g.title)}${g.pro?'<span class="pro">PRO</span>':''}</h3>
+      <p class="sub">${esc(g.subtitle)}</p>
+      ${specs.length?`<div class="gd-specs">${specs.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      <ul class="gd-tips">${g.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="gd-actions">${using?'<button class="pill outline lg block" id="gdOff">이 구도 해제</button>':'<button class="pill primary lg block" id="gdUse">이 구도로 찍기</button>'}</div>
+    </div>`;
+    body.scrollTop=0;return;
+  }
+  const list=guideList();
+  body.innerHTML=`<p class="gd-count">${list.length}개 구도</p>`+(list.length?`<div class="gd-grid">${list.map(g=>`<button class="gd-card" data-id="${esc(g.id)}" aria-current="${!!(S.guide&&S.guide.id===g.id)}">${artSVG(g)}<b>${esc(g.title)}${g.pro?'<span class="pro">PRO</span>':''}</b><span>${esc(g.subtitle)}</span></button>`).join('')}</div>`:`<p class="gd-empty">"${esc(gdQuery)}"에 맞는 구도가 없어요. 다른 말로 찾아보세요.</p>`);
+}
+async function openGuides(detail){
+  await loadGuides();gdDetail=detail||null;renderCats();renderGuides();gsheet.showModal();
+}
+$('#bGuide').addEventListener('click',()=>openGuides());
+gsheet.addEventListener('click',e=>{
+  if(e.target===gsheet){gsheet.close();return}
+  const c=e.target.closest('[data-c]');if(c){gdCat=c.dataset.c;renderCats();renderGuides();$('#gdBody').scrollTop=0;return}
+  const card=e.target.closest('.gd-card');if(card){gdDetail=GUIDES.guides.find(g=>g.id===card.dataset.id);renderGuides();return}
+  if(e.target.closest('#gdBack')){gdDetail=null;renderGuides();return}
+  if(e.target.closest('#gdUse')){const g=gdDetail;gsheet.close();setGuide(g);snack(`${g.title} 구도로 맞출게요`);return}
+  if(e.target.closest('#gdOff')){gsheet.close();setGuide(null);return}
+});
+$('#gdSearch').addEventListener('input',e=>{gdQuery=e.target.value;if(gdQuery.trim()&&gdCat!=='전체'){gdCat='전체';renderCats()}renderGuides()});
+function setGuide(g,fromTab){
+  S.guide=g||null;
+  $('#chipGuide').hidden=!g;if(g)$('#chipGuide span').textContent=g.title;
+  $('#bGuide').classList.toggle('on',!!g);
+  if(!g){if(!fromTab)reset();lastUI='';return}
+  const m=g.mode==='selfie'||g.mode==='pick'?'single':g.mode;
+  S.mode=m;document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===m?'true':'false'));
+  reset();enableSensors();
+  const want=g.mode==='selfie'?'user':'environment';
+  if(S.src==='cam'&&S.facing!==want){S.facing=want;startCam()}
+}
+$('#chipGuide').addEventListener('click',e=>{if(e.target.closest('i')){setGuide(null);return}openGuides(S.guide)});
+loadGuides();
+
 /* ---------- 시작 화면 ---------- */
 const ob=$('#onboard');
 function finishOnboard(){store.set('onboarded',true);ob.hidden=true}
@@ -998,6 +1212,7 @@ if(NATIVE){
   try{P.StatusBar?.setStyle({style:'DARK'});P.StatusBar?.setBackgroundColor?.({color:'#000000'})}catch(e){}
   P.App?.addListener('backButton',()=>{
     if(!$('#review').hidden)closeReview();
+    else if(gsheet.open){if(gdDetail){gdDetail=null;renderGuides()}else gsheet.close()}
     else if(sheet.open)sheet.close();
     else if(S.src==='photo')startCam();
     else P.App.exitApp();
